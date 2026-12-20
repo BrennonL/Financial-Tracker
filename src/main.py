@@ -7,7 +7,9 @@ import pandas as pd
 
 
 def main():
-  Window().run()
+  window:Window = Window()
+  window.createWindow()
+  window.closeLoop()
 
 
 if __name__ == "__main__":

@@ -1,20 +1,27 @@
-from kivy.app import App
-from kivy.uix.label import Label
-from kivy.uix.boxlayout import BoxLayout
-from kivy.uix.button import Button
-from kivy.core.window import Window
+import customtkinter as ctk
 
-Window.size = (1100, 900) # (Horizontal length, vertical length)
-class FinancialTracker(BoxLayout):
-  def __init__(self, **kwargs):
-    super().__init__(orientation="vertical", **kwargs)
 
-    self.addYearBtn = Button(
-      text = "Add Year"
+
+def sayHi():
+  print("Hello there")
+
+class Window():
+  def __init__(self):
+    self.app = ctk.CTk()
+    self.app.geometry("700x900")
+    self.yearBtns:list[ctk.CTkButton] = []
+
+  def createWindow(self):
+    addYearBtn = ctk.CTkButton(
+      self.app, text="Add Year", command=self._addYearBtn
     )
-    self.add_widget(self.addYearBtn)
+    addYearBtn.pack(padx=20,pady=20)
 
-class Window(App):
-  def build(self):
-    # return Label(text = "Hello there")
-    return FinancialTracker()
+  def closeLoop(self):
+    self.app.mainloop()
+
+  def _addYearBtn(self):
+    newYearBtn = ctk.CTkButton(
+      self.app, text="New Year", command = sayHi
+    )
+    newYearBtn.pack(padx=30, pady=30)
