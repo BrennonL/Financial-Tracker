@@ -2,26 +2,33 @@ import customtkinter as ctk
 
 
 
-def sayHi():
-  print("Hello there")
+class addYearFrame(ctk.CTkFrame):
+  def __init__(self, master, onAddYear):
+    super().__init__(self, fig_color="#C5D1EB")
+    self.entry = ctk.CTkEntry(
+      self, placeholder_text = "Secify year (e.g. 2024)"
+    )
+    self.button = ctk.CTkButton(
+      self, text="Add Year", width=80, command=self.addYear
+    )
 
-class Window():
+  def addYear(self):
+    year:str = self.entry.get().strip()
+    if year:
+      print("Hello there")
+      self.onAddYear(year)
+
+class StartWindow(ctk.CTk):
   def __init__(self):
-    self.app = ctk.CTk()
-    self.app.geometry("700x900")
-    self.yearBtns:list[ctk.CTkButton] = []
+    super().__init__()
 
-  def createWindow(self):
-    addYearBtn = ctk.CTkButton(
-      self.app, text="Add Year", command=self._addYearBtn
-    )
-    addYearBtn.pack(padx=20,pady=20)
+    self.title = "Financial Tracker"
+    self.geometry("700x900")
 
-  def closeLoop(self):
-    self.app.mainloop()
+    self.yearFiles = []
 
-  def _addYearBtn(self):
-    newYearBtn = ctk.CTkButton(
-      self.app, text="New Year", command = sayHi
-    )
-    newYearBtn.pack(padx=30, pady=30)
+  def onAddYear(self, year:str):
+    if year in self.years:
+      print("")
+      return
+
