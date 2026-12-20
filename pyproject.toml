@@ -1,0 +1,21 @@
+[project]
+name = "financial-tracker"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "BrennonL", email = "brennon.laney@hotmail.com" }
+]
+requires-python = ">=3.14"
+dependencies = [
+    "kivy>=2.3.2",
+    "matplotlib>=3.11.2",
+    "pandas>=3.1.2",
+]
+
+[project.scripts]
+financial-tracker = "financial_tracker:main"
+
+[build-system]
+requires = ["uv_build>=0.14.0,<0.15.0"]
+build-backend = "uv_build"
