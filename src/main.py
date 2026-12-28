@@ -1,13 +1,18 @@
 
 from modules.database import Database
-from modules.gui import StartWindow
+# from modules.gui import StartWindow
 import datetime
 import pandas as pd
 # import tkinter as tk
+import customtkinter
 
 
 def main():
-  StartWindow()
+    app = customtkinter.CTk()
+    app.title("Greeting")
+    app.geometry("360x180")
+    app.mainloop()
+  # StartWindow()
 
 
 if __name__ == "__main__":

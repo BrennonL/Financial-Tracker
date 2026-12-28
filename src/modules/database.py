@@ -20,9 +20,9 @@ class Database:
     if os.path.exists(self.path):
       my_df = pd.read_csv(self.path)
     else:
-      my_df = pd.DataFrame(data=None, columns=["Date", "Type", "Amount", "Note"])            
+      my_df = pd.DataFrame(data=None, columns=["Date", "Type", "Amount", "Note"])
     return my_df
-    
+
   def Filter_month(self, month):
     regex = f"{self.year}-{month}-[0-9][0-9]"
     return self.df[self.df.Date.str.match(regex)]
@@ -45,11 +45,11 @@ class Database:
   #   self.plot_month(month)
 
   # def display_year(self, year):
-  #   display(self.df) 
+  #   display(self.df)
 
   def plot_year(self, year):
     ...
-    
+
   def add_row(self, tran_type, amount, note):
     '''
     :arg tran_type: str (transaction type)
@@ -61,11 +61,11 @@ class Database:
     new_row = {"Date" : str(self.date), "Type": tran_type, "Amount": amount, "Note": note}
     #TODO -- Change this to Concat instead of append
     self.df = self.df.append(new_row, ignore_index = True)
-    
+
   def delete_row(self, this_index):
     '''
     :arg this_index: int
-    :fun: Uses the parameter this_index to delete a row at the specified 
+    :fun: Uses the parameter this_index to delete a row at the specified
         index on the self.df. For example it 0 was passed in, the first row
         on the self.df would be deleted.
     '''
