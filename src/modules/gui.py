@@ -3,6 +3,25 @@ import customtkinter as ctk
 class ListYearFrame(ctk.CTkScrollableFrame):
     def __init__(self, master, deleteYear):
         super().__init__(master, label_text="Years")
+        self.rows:list = []
+        self.deleteBtn:list = []
+
+    def show(self, yearFiles:list[str]):
+        # Clear the frame view
+        for row in self.rows:
+            row.destroy()
+        self.rows = []
+        self.deleteBtn = []
+
+        # Repolulate the frame with updated data
+        for index, yearFile in enumerate(yearFiles):
+            # Create a new frame for each item in the scrollable frame
+            row = ctk.CTkFrame(self)
+            row.grid(row=index, column=0, padx=5, pady=(5,0), sticky="ew")
+            row.grid_columnconfigure(0, weight=0)
+            # Create label for this new frame
+            label = ctk.CTkLabel(row, text=yearFile, anchor="w") # TODO -- Make sure to make text simply the year
+            label.grid(row=0, column=0, padx=10, pady=5)
 
 
 class AddYearFrame(ctk.CTkFrame):
