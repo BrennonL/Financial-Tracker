@@ -1,6 +1,11 @@
 import customtkinter as ctk
 
-class addYearFrame(ctk.CTkFrame):
+class ListYearFrame(ctk.CTkScrollableFrame):
+    def __init__(self, master, deleteYear):
+        super().__init__(master, label_text="Years")
+
+
+class AddYearFrame(ctk.CTkFrame):
     def __init__(self, master, onAddYear):
         # super().__init__(master, fig_color="#C5D1EB")
         super().__init__(master, fg_color="transparent")
@@ -25,12 +30,12 @@ class StartWindow(ctk.CTk):
     def __init__(self):
         super().__init__()
 
-        self.title = "Financial Tracker"
+        self.title("Financial Tracker")
         self.geometry("1000x1000")
         self.grid_columnconfigure(0, weight=1)
         self.grid_rowconfigure(1, weight=1)
 
-        self.addYearFrame = addYearFrame(self, onAddYear = self.onAddYear)
+        self.addYearFrame = AddYearFrame(self, onAddYear = self.onAddYear)
         self.addYearFrame.grid(row=0, column=0, padx=20, pady=(20,10), sticky="ew")
         # self.inputFrame = InputFrame(self, on_add = self.onAddYear)
 
@@ -42,3 +47,6 @@ class StartWindow(ctk.CTk):
             # Add error message
             return
         self.yearFiles.append(yearFile)
+
+    def onDeleteYear(self, index:int):
+        return
