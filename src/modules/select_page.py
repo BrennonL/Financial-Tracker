@@ -1,4 +1,7 @@
 import customtkinter as ctk
+from tkinter import messagebox
+
+from numpy._core.umath import rad2deg
 
 class ListYearFrame(ctk.CTkScrollableFrame):
     def __init__(self, master, deleteYear, openYear):
@@ -18,21 +21,27 @@ class ListYearFrame(ctk.CTkScrollableFrame):
         self.deleteBtns = []
 
         # Repolulate the frame with updated data
-        for index, yearFile in enumerate(years):
+        for index, year in enumerate(years):
             # Create a new frame for each item in the scrollable frame
             row = ctk.CTkFrame(self)
             row.grid(row=index, column=0, padx=5, pady=(5,0), sticky="ew")
             row.grid_columnconfigure(0, weight=0)
             # Create label for this new frame
-            label = ctk.CTkLabel(row, text=yearFile, anchor="w") # TODO -- Make sure to make text simply the year
+            label = ctk.CTkLabel(row, text=year, anchor="w") # TODO -- Make sure to make text simply the year
             label.grid(row=0, column=0, padx=10, pady=5, sticky="ew")
+            # Delete button
             deleteBtn = ctk.CTkButton(
                 row,
                 text="X",
-                fg_color="transparent",
                 command=lambda index=index: self.deleteYear(index)
             )
-            deleteBtn.grid(row=0, column=1, padx=5, pady=5)
+            deleteBtn.grid(row=0, column=1, padx=5, pady=5, sticky="e")
+            goToBtn = ctk.CTkButton(
+                row,
+                text= "Open",
+                command=lambda year=year: self.openYear(year)
+            )
+            goToBtn.grid(row=0, column=2, padx=5, pady=5, sticky="e")
             self.rows.append(row)
             self.deleteBtns.append(deleteBtn)
 
@@ -60,32 +69,32 @@ class AddYearFrame(ctk.CTkFrame):
 
 # class SelectWindow(ctk.CTkFrame):
 class SelectWindow(ctk.CTkFrame):
-    def __init__(self, master):
+    def __init__(self, master, openYearPage):
         super().__init__(master, fg_color="transparent")
         self.grid_columnconfigure(0, weight=1)
         self.grid_rowconfigure(0, weight=1)
 
-        self.addYearFrame = AddYearFrame(self, onAddYear = self.onAddYear)
+        self.addYearFrame = AddYearFrame(self, onAddYear = self.addYear)
         self.addYearFrame.grid(row=0, column=0, padx=0, pady=0, sticky="ew")
         self.listYearFrame = ListYearFrame(
-            self, deleteYear=self.onDeleteYear, openYear=self.onOpenYear
+            self, deleteYear=self.deleteYear, openYear=openYearPage
         )
         self.listYearFrame.grid(row=1, column=0, pady=(20,10), sticky="nsew")
         self.years = []
 
-    def onAddYear(self, year:str):
+    def addYear(self, year:str):
         if year in self.years:
-            # Add error message
+            messagebox.showerror(
+                "Error", "Can't add multiple files for the same year.",
+                parent=self
+            )
             return
         self.years.append(year)
         self.updateListYears()
 
-    def onDeleteYear(self, index:int):
+    def deleteYear(self, index:int):
         del self.years[index]
         self.updateListYears()
 
     def updateListYears(self):
         self.listYearFrame.show(self.years)
-
-    def onOpenYear(self):
-        pass
