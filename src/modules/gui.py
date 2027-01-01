@@ -1,27 +1,37 @@
 import customtkinter as ctk
 
 class ListYearFrame(ctk.CTkScrollableFrame):
-    def __init__(self, master, deleteYear):
+    def __init__(self, master, deleteYear, openYear):
         super().__init__(master, label_text="Years")
         self.rows:list = []
-        self.deleteBtn:list = []
+        self.deleteYear = deleteYear
+        self.deleteBtns:list = []
 
-    def show(self, yearFiles:list[str]):
+    def show(self, years:list[str]):
         # Clear the frame view
         for row in self.rows:
             row.destroy()
         self.rows = []
-        self.deleteBtn = []
+        self.deleteBtns = []
 
         # Repolulate the frame with updated data
-        for index, yearFile in enumerate(yearFiles):
+        for index, yearFile in enumerate(years):
             # Create a new frame for each item in the scrollable frame
             row = ctk.CTkFrame(self)
             row.grid(row=index, column=0, padx=5, pady=(5,0), sticky="ew")
             row.grid_columnconfigure(0, weight=0)
             # Create label for this new frame
             label = ctk.CTkLabel(row, text=yearFile, anchor="w") # TODO -- Make sure to make text simply the year
-            label.grid(row=0, column=0, padx=10, pady=5)
+            label.grid(row=0, column=0, padx=10, pady=5, sticky="ew")
+            deleteBtn = ctk.CTkButton(
+                row,
+                text="X",
+                fg_color="transparent",
+                command=lambda index=index: self.deleteYear(index)
+            )
+            deleteBtn.grid(row=0, column=1, padx=5, pady=5)
+            self.rows.append(row)
+            self.deleteBtns.append(deleteBtn)
 
 
 class AddYearFrame(ctk.CTkFrame):
@@ -57,15 +67,25 @@ class StartWindow(ctk.CTk):
         self.addYearFrame = AddYearFrame(self, onAddYear = self.onAddYear)
         self.addYearFrame.grid(row=0, column=0, padx=20, pady=(20,10), sticky="ew")
         # self.inputFrame = InputFrame(self, on_add = self.onAddYear)
-
-        self.yearFiles = []
+        self.listYearFrame = ListYearFrame(
+            self, deleteYear=self.onDeleteYear, openYear=self.onOpenYear
+        )
+        self.listYearFrame.grid(row=1, column=0, pady=(20,10), sticky="nsew")
+        self.years = []
 
     def onAddYear(self, year:str):
-        yearFile:str = f"./files/{year}.csv"
-        if yearFile in self.yearFiles:
+        if year in self.years:
             # Add error message
             return
-        self.yearFiles.append(yearFile)
+        self.years.append(year)
+        self.updateListYears()
 
     def onDeleteYear(self, index:int):
-        return
+        del self.years[index]
+        self.updateListYears()
+
+    def updateListYears(self):
+        self.listYearFrame.show(self.years)
+
+    def onOpenYear(self):
+        pass
