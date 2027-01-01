@@ -4,8 +4,11 @@ class ListYearFrame(ctk.CTkScrollableFrame):
     def __init__(self, master, deleteYear, openYear):
         super().__init__(master, label_text="Years")
         self.rows:list = []
-        self.deleteYear = deleteYear
         self.deleteBtns:list = []
+        # Button functions
+        self.deleteYear = deleteYear
+        self.openYear = openYear
+
 
     def show(self, years:list[str]):
         # Clear the frame view
@@ -55,18 +58,15 @@ class AddYearFrame(ctk.CTkFrame):
             print(year)
             self.onAddYear(year)
 
-class StartWindow(ctk.CTk):
-    def __init__(self):
-        super().__init__()
-
-        self.title("Financial Tracker")
-        self.geometry("1000x1000")
+# class SelectWindow(ctk.CTkFrame):
+class SelectWindow(ctk.CTkFrame):
+    def __init__(self, master):
+        super().__init__(master, fg_color="transparent")
         self.grid_columnconfigure(0, weight=1)
-        self.grid_rowconfigure(1, weight=1)
+        self.grid_rowconfigure(0, weight=1)
 
         self.addYearFrame = AddYearFrame(self, onAddYear = self.onAddYear)
-        self.addYearFrame.grid(row=0, column=0, padx=20, pady=(20,10), sticky="ew")
-        # self.inputFrame = InputFrame(self, on_add = self.onAddYear)
+        self.addYearFrame.grid(row=0, column=0, padx=0, pady=0, sticky="ew")
         self.listYearFrame = ListYearFrame(
             self, deleteYear=self.onDeleteYear, openYear=self.onOpenYear
         )
