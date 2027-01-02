@@ -19,9 +19,14 @@ class App(ctk.CTk):
         :param year: A string denoting the year file to be opened. E.g. "2024"
         """
         self.selectWindow.grid_remove()
-        self.yearWindow = YearWindow(self, year)
+        self.yearWindow = YearWindow(self, year, self.openSelectWindow)
+        self.yearWindow.grid(
+            row=0, column=0, padx=20, pady=20, sticky="nsew"
+        )
 
     def openSelectWindow(self):
         """Open page to select and manage year databases"""
         self.yearWindow.grid_forget()
-        self.selectWindow.grid()
+        self.selectWindow.grid(
+            row=0, column=0, padx=20, pady=20, sticky="ew"
+        )
